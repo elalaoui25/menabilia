@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: menabilia
+      POSTGRES_PASSWORD: menabilia
+      POSTGRES_DB: menabilia
+    ports:
+      - "5432:5432"
+    volumes:
+      - menabilia_db:/var/lib/postgresql/data
+
+volumes:
+  menabilia_db:
